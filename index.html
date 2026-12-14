@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#151923">
+<title>探索ツアー記録</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #151923;
+  color: #f4f6fb;
+  font-family: sans-serif;
+}
+header {
+  padding: 14px;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #394255;
+}
+h1 { font-size: 22px; margin: 0; }
+main {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 12px;
+  padding: 12px;
+}
+section {
+  background: #202635;
+  border: 1px solid #394255;
+  border-radius: 12px;
+  padding: 12px;
+  min-width: 0;
+}
+h2 { font-size: 16px; margin-top: 0; }
+table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+th, td {
+  padding: 9px 5px;
+  text-align: left;
+  border-bottom: 1px solid #394255;
+  white-space: nowrap;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  font-size: clamp(10px, 1.5vw, 15px);
+}
+th { color: #b8c3d8; }
+th:first-child { width: 30%; }
+th:nth-child(2), th:nth-child(3) { width: 35%; }
+video {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #090c12;
+  border-radius: 10px;
+}
+button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 8px;
+  border: 0;
+  border-radius: 9px;
+  background: #76d39b;
+  color: #102017;
+  font-size: 15px;
+  font-weight: bold;
+}
+button.secondary { background: #39445a; color: white; }
+button:disabled { opacity: .5; }
+.hint { color: #bac4d7; font-size: 12px; line-height: 1.5; }
+.unconfirmed {
+  margin-top: 14px;
+  padding: 10px;
+  border: 1px dashed #7a8498;
+  border-radius: 9px;
+}
+@media (orientation: portrait) {
+  main { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>探索ツアー記録</h1>
+  <span id="status">カメラ未起動</span>
+</header>
+<main>
+  <section>
+    <h2>記録一覧</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>モンスター名・狩猟数</th>
+          <th>素材①</th>
+          <th>素材②</th>
+        </tr>
+      </thead>
+      <tbody id="records">
+        <tr>
+          <td colspan="3">まだ記録はありません</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="unconfirmed">
+      <strong>未確認</strong>
+      <div id="unconfirmedCount">0件</div>
+    </div>
+  </section>
+  <section>
+    <h2>カメラ映像</h2>
+    <video id="preview" autoplay muted playsinline></video>
+    <button id="start">カメラを起動</button>
+    <button id="stop" class="secondary" disabled>カメラを停止</button>
+    <p id="message" class="hint">
+      カメラを起動して使用を許可してください。
+    </p>
+    <p class="hint">
+      現在はカメラの動作確認用です。
+      素材の自動認識は次の段階で追加します。
+    </p>
+  </section>
+</main>
+<script>
+const video = document.getElementById("preview");
+const start = document.getElementById("start");
+const stop = document.getElementById("stop");
+const status = document.getElementById("status");
+const message = document.getElementById("message");
+let stream = null;
+
+start.onclick = async () => {
+  try {
+    if (!navigator.mediaDevices?.getUserMedia) {
+      throw new Error("カメラを利用できません。HTTPSで開いてください。");
+    }
+    start.disabled = true;
+    message.textContent = "カメラに接続しています...";
+    stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: { ideal: "environment" } },
+      audio: false
+    });
+    video.srcObject = stream;
+    await video.play();
+    status.textContent = "カメラ起動中";
+    status.style.color = "#76d39b";
+    message.textContent = "カメラが起動しました！";
+    stop.disabled = false;
+  } catch (error) {
+    message.textContent = error.message || "カメラを起動できませんでした。";
+    start.disabled = false;
+  }
+};
+
+stop.onclick = () => {
+  if (stream) stream.getTracks().forEach(track => track.stop());
+  stream = null;
+  video.srcObject = null;
+  status.textContent = "カメラ停止中";
+  message.textContent = "カメラを停止しました。";
+  start.disabled = false;
+  stop.disabled = true;
+};
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && stream) {
+    stream.getTracks().forEach(track => track.stop());
+    stream = null;
+    video.srcObject = null;
+    status.textContent = "カメラ停止中";
+    message.textContent = "画面を離れたためカメラを停止しました。戻ったら再起動してください。";
+    start.disabled = false;
+    stop.disabled = true;
+  }
+});
+</script>
+</body>
+</html>
