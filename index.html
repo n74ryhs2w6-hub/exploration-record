@@ -1,178 +1,967 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#151923">
-<title>探索ツアー記録</title>
-<style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: #151923;
-  color: #f4f6fb;
-  font-family: sans-serif;
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>探索ツアー記録表</title>
+<style>:root{--bg:#f6f4ef;
+--card:#fff;
+--fg:#222;
+--sub:#777;
+--line:#ddd8cc;
+--ac:#b4561f;
+--gr:#2e9b4e;
+--r9:#5a3fc0;
+--r8:#0e9fd6;
+--r7:#d32f2f;
+--r6:#1565c0;
+box-sizing:border-box;
+padding-top:env(safe-area-inset-top,0px);
+padding-bottom:env(safe-area-inset-bottom,0px)}@media(prefers-color-scheme:dark){:root{--bg:#1b1a18;
+--card:#26241f;
+--fg:#eee;
+--sub:#a09a8c;
+--line:#3a372f;
+--ac:#e08a52;
+--gr:#5fd08a;
+--r9:#a99cff;
+--r8:#5fd3ff;
+--r7:#ff6b6b;
+--r6:#6aa7ff;
+color-scheme:dark}}html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}body{margin:0;
+background:var(--bg);
+color:var(--fg);
+font:15px/1.5 -apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;
+padding:14px 14px 160px;
+max-width:560px;
+margin-inline:auto;
+-webkit-tap-highlight-color:transparent}h1{font-size:18px;
+margin:4px 0 12px}h2{font-size:14px;
+margin:0 0 8px}h3{font-size:13px;
+color:var(--sub);
+margin:12px 0 6px}.card{background:var(--card);
+border:1px solid var(--line);
+border-radius:12px;
+padding:12px;
+margin-bottom:12px}button,input{font:inherit;
+color:var(--fg)}input{background:var(--bg);
+border:1px solid var(--line);
+border-radius:8px;
+padding:9px;
+width:100%}.g4{display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:6px}.g3{display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:8px}.p{border:2px solid var(--line);
+border-radius:12px;
+background:var(--bg);
+padding:8px 4px;
+text-align:center;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+gap:4px;
+user-select:none;
+min-width:0}.p.m{min-height:58px;
+font-size:14px}.p.on{background:rgba(154,205,50,.22);
+border-color:#9acd32}.p.hl{outline:3px solid #3b82f6;
+outline-offset:1px}.p small{opacity:.8;
+font-size:11px}.nm{font-size:12px;
+line-height:1.2;
+word-break:break-all}.ic{width:48px;
+height:48px;
+border-radius:10px;
+object-fit:cover;
+background:var(--line)}.ph{width:48px;
+height:48px;
+border-radius:10px;
+background:var(--line);
+color:var(--sub);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:20px;
+font-weight:700}.on .ph{background:rgba(154,205,50,.35);
+color:var(--fg)}.ctl{display:flex;
+align-items:center;
+justify-content:center;
+gap:8px}.ctl button{width:32px;
+height:32px;
+border-radius:50%;
+border:0;
+background:#9acd32;
+color:#1c3300;
+font-size:18px;
+line-height:1;
+padding:0}.ctl b{font-size:18px;
+min-width:20px}.bar{display:flex;
+gap:8px;
+margin-top:12px}.bar.nav{position:fixed;
+left:0;
+right:0;
+bottom:0;
+max-width:560px;
+margin:0 auto;
+padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));
+background:var(--bg);
+border-top:1px solid var(--line);
+z-index:20}.btn{flex:1;
+padding:12px;
+border-radius:10px;
+border:1px solid var(--line);
+background:var(--card)}.btn.main{background:var(--ac);
+border-color:var(--ac);
+color:#fff;
+font-weight:700}.btn.sm{padding:9px;
+font-size:13px}.add{display:flex;
+gap:8px;
+margin-top:8px}.add button{width:84px;
+border:1px solid var(--line);
+border-radius:8px;
+background:var(--bg)}.chips{display:flex;
+flex-wrap:wrap;
+gap:6px;
+margin-top:6px}.chip{border:1px solid var(--line);
+border-radius:999px;
+padding:3px 10px;
+font-size:13px;
+background:var(--bg)}.chip.on{background:rgba(154,205,50,.25);
+border-color:#9acd32}.tb{border:1px solid #3b82f6;
+border-radius:10px;
+padding:10px;
+margin-top:10px}.link{border:0;
+background:none;
+color:var(--sub);
+font-size:13px;
+padding:4px}.hint{color:var(--sub);
+font-size:13px;
+margin:6px 0}#st{font-size:11px;
+color:var(--sub);
+text-align:center;
+margin:6px 0}.nm.r9{color:var(--r9);
+font-weight:700}.nm.r8{color:var(--r8);
+font-weight:700}.nm.r7{color:var(--r7);
+font-weight:700}.nm.r6{color:var(--r6);
+font-weight:700}.p.sm{padding:5px 2px;
+gap:3px;
+border-radius:8px}.p.sm .ic,.p.sm .ph{width:34px;
+height:34px;
+font-size:16px}.p.sm .nm{font-size:11px}.p.sm .ctl{gap:3px}.p.sm .ctl button{width:24px;
+height:24px;
+font-size:15px}.p.sm .ctl b{font-size:14px;
+min-width:14px}.split{display:grid;
+grid-template-columns:minmax(0,1fr) minmax(0,3fr);
+margin-bottom:8px;
+align-items:stretch}.p:not(.on) .ctl button{background:var(--line);
+color:var(--sub)}.rec{background:var(--card);
+border:1px solid var(--line);
+border-radius:12px;
+margin-bottom:12px;
+overflow:hidden}.rh{display:flex;
+justify-content:space-between;
+align-items:center;
+padding:8px 12px;
+font-weight:700}.hr{border-top:1px solid var(--line)}.mi{position:relative;
+border:3px solid transparent;
+border-radius:11px}.mi.r9{border-color:var(--r9)}.mi.r8{border-color:var(--r8)}.mi.r7{border-color:var(--r7)}.mi.r6{border-color:var(--r6)}.mi img,.mi .ph{width:100%;
+height:auto;
+aspect-ratio:1/1;
+border-radius:8px;
+object-fit:cover;
+display:block}.mi .ph{display:flex;
+font-size:16px}.mi .bd{position:absolute;
+right:0;
+bottom:0;
+background:rgba(0,0,0,.65);
+color:#fff;
+font-size:10px;
+line-height:1;
+padding:2px 4px;
+border-radius:6px 0 8px 0}.rs{padding:8px 12px 10px}.rw{display:flex;
+align-items:center;
+gap:6px;
+font-size:13px;
+line-height:16px;
+height:16px;
+margin:2px 0;
+white-space:nowrap}.rw img,.rw .sq{width:14px;
+height:14px;
+border-radius:3px;
+object-fit:cover;
+flex:none}.rw .sq{background:var(--line);
+color:var(--sub);
+font-size:9px;
+display:flex;
+align-items:center;
+justify-content:center;
+line-height:1}.rw b{font-weight:700}.rg{display:grid;
+grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+column-gap:12px}.rw .nmx{flex:1;
+min-width:0;
+overflow:hidden;
+text-overflow:ellipsis}.tabwrap{margin:4px 0 0}.tabwrap h2{margin:0 0 8px}.tabs{display:flex;
+gap:2px}.tab{flex:1;
+padding:12px 6px;
+border:0;
+background:var(--line);
+color:var(--fg);
+font-weight:700;
+border-radius:14px 14px 0 0}.tab.on{background:#f6d352;
+color:#222}.tabs+.rec{border-top-left-radius:0;
+border-top-right-radius:0}.mn{font-size:16px;
+font-weight:700}.mb{display:inline-block;
+box-sizing:border-box;
+width:16px;
+height:16px;
+border:2px solid var(--line);
+border-radius:4px;
+overflow:hidden;
+background:var(--line);
+flex:none}.mb img{width:100%;
+height:100%;
+object-fit:cover;
+display:block}.mb.r9{border-color:var(--r9)}.mb.r8{border-color:var(--r8)}.mb.r7{border-color:var(--r7)}.mb.r6{border-color:var(--r6)}.tot{display:grid;
+grid-template-columns:minmax(0,1fr) minmax(0,3fr);
+align-items:center;
+gap:6px;
+padding:10px 12px}.tl{display:flex;
+flex-direction:column;
+align-items:center;
+gap:6px}.tl img,.tl .ph{width:72px;
+height:72px;
+border-radius:14px;
+object-fit:cover}.tl .ph{font-size:28px}.tg{display:grid;
+grid-template-columns:repeat(4,minmax(0,1fr));
+gap:4px 2px;
+text-align:center}.tc{padding:6px 0}.tk{font-size:10px;
+color:var(--sub)}.tv{font-size:18px;
+font-weight:700}.tc.sum{background:rgba(230,120,90,.18);
+border-radius:10px}.tc.sum .tk,.tc.sum .tv{color:#d0583a}.rth{padding:10px 12px 6px;
+font-size:13px;
+font-weight:700;
+border-top:1px solid var(--line)}.rth:first-child{border-top:0}.rth.r9{color:var(--r9)}.rth.r8{color:var(--r8)}.rth.r7{color:var(--r7)}.rth.r6{color:var(--r6)}.mrl{display:flex;
+align-items:center;
+gap:10px;
+padding:5px 12px;
+border-top:1px solid var(--line)}.mrl .mb{width:26px;
+height:26px;
+border-radius:7px}.mrl .t{flex:1;
+min-width:0;
+font-weight:700;
+font-size:14px}.mrl .c{font-weight:700;
+font-size:15px;
+color:#c9792b}.mm{display:flex;
+align-items:center;
+gap:4px;
+font-size:13px;
+font-weight:700;
+white-space:nowrap;
+min-width:0}.mm img,.mm .ph0{width:18px;
+height:18px;
+border-radius:4px;
+object-fit:cover;
+flex:none}.mm .ph0{background:var(--line);
+color:var(--sub);
+font-size:11px;
+display:flex;
+align-items:center;
+justify-content:center;
+line-height:1}.mm .mt.r9{color:var(--r9)}.mm .mt.r8{color:var(--r8)}.mm .mt.r7{color:var(--r7)}.mm .mt.r6{color:var(--r6)}.mbtn{border:1px solid var(--line);
+background:var(--bg);
+border-radius:999px;
+font-size:10px;
+padding:3px 8px;
+color:var(--fg);
+white-space:nowrap}.fchips{display:flex;
+flex-wrap:wrap;
+gap:6px;
+margin:10px 0}.fchip{border:1px solid #9acd32;
+background:rgba(154,205,50,.22);
+border-radius:999px;
+padding:4px 12px;
+font-size:13px;
+color:var(--fg)}.blk{padding:10px 0 12px;
+border-bottom:1px solid var(--line);
+scroll-margin-top:calc(68px + env(safe-area-inset-top,0px))}.bh{display:flex;
+align-items:center;
+gap:8px;
+margin-bottom:8px}.bname{flex:0 1 auto;
+min-width:0;
+font-size:15px;
+font-weight:700;
+white-space:nowrap;
+overflow:hidden;
+text-overflow:ellipsis}.bx{flex:none;
+width:26px;
+height:26px;
+border-radius:50%;
+border:1px solid var(--line);
+background:var(--bg);
+color:var(--sub);
+font-size:17px;
+line-height:1;
+padding:0}.bm{display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+grid-auto-rows:44px;
+gap:8px;
+align-content:start}.bm .hint{grid-column:1 / -1}.mcell{display:flex;
+align-items:center;
+justify-content:space-between;
+gap:4px;
+border:2px solid var(--line);
+border-radius:10px;
+background:var(--bg);
+padding:0 8px;
+min-width:0;
+user-select:none;
+-webkit-user-select:none;
+-webkit-touch-callout:none;
+cursor:pointer}.mcell.on{background:rgba(154,205,50,.22);
+border-color:#9acd32}.mcell.hl{outline:3px solid #3b82f6;
+outline-offset:1px}.mcell .mt{flex:1;
+min-width:0;
+font-size:11px;
+font-weight:700;
+line-height:1.2;
+display:-webkit-box;
+-webkit-line-clamp:2;
+-webkit-box-orient:vertical;
+overflow:hidden;
+word-break:break-all}.mcell .mt.r9{color:var(--r9)}.mcell .mt.r8{color:var(--r8)}.mcell .mt.r7{color:var(--r7)}.mcell .mt.r6{color:var(--r6)}.mq{font-size:16px;
+color:var(--fg);
+min-width:16px;
+text-align:right}.mcell:not(.on) .mq{opacity:.45}.rh3{display:block;
+padding:10px 12px}.rh3 .mn{display:block;
+font-size:16px;
+font-weight:700;
+line-height:1.3;
+white-space:nowrap}.nrow{display:flex;
+align-items:center;
+justify-content:space-between;
+gap:8px}.dtog{flex:none;
+border:1px solid var(--line);
+background:var(--bg);
+color:var(--fg);
+border-radius:999px;
+font-size:12px;
+padding:4px 10px;
+white-space:nowrap}.dtog.open{border-color:#9acd32;
+background:rgba(154,205,50,.22)}.mg3{display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+grid-auto-rows:22px;
+gap:6px 8px;
+align-items:center;
+margin-top:8px}.mg3.one{grid-template-rows:22px}.mm .mt{overflow:hidden;
+white-space:nowrap}.mb .qm{display:flex;
+width:100%;
+height:100%;
+align-items:center;
+justify-content:center;
+font-size:10px;
+color:var(--sub);
+line-height:1}.mrl .qm{font-size:14px}.mrl .c.zero{opacity:.4}.qin{margin:10px 0 0}.rp{display:grid;
+grid-template-columns:repeat(4,minmax(0,1fr));
+gap:6px;
+margin:10px 0}.rb{border:2px solid var(--line);
+background:var(--card);
+border-radius:10px;
+padding:10px 0;
+font-size:13px;
+font-weight:700}.rb.r9{color:var(--r9)}.rb.r8{color:var(--r8)}.rb.r7{color:var(--r7)}.rb.r6{color:var(--r6)}.rb.on{background:rgba(154,205,50,.22);
+border-color:#9acd32}.ddrow{display:flex;
+align-items:stretch;
+gap:6px;
+margin:10px 0}.ddrow .qin{flex:1 1 0;
+min-width:0;
+width:auto;
+margin:0;
+font-size:13px;
+padding:9px 10px}.ddrow .ddwrap{flex:none;
+display:flex}.ddwrap{position:relative}.dd{border:1px solid var(--line);
+background:var(--card);
+border-radius:10px;
+padding:9px 10px;
+font-size:13px;
+font-weight:700;
+color:var(--fg);
+white-space:nowrap}.dd.open{border-color:#9acd32;
+background:rgba(154,205,50,.22)}.ddm{position:absolute;
+top:calc(100% + 4px);
+left:0;
+z-index:30;
+min-width:140px;
+background:var(--card);
+border:1px solid var(--line);
+border-radius:10px;
+box-shadow:0 6px 18px rgba(0,0,0,.18);
+overflow:hidden;
+display:flex;
+flex-direction:column}.ddm.r{left:auto;
+right:0}.ddi{border:0;
+border-bottom:1px solid var(--line);
+background:none;
+color:var(--fg);
+padding:11px 14px;
+text-align:left;
+font-size:14px;
+white-space:nowrap}.ddi:last-child{border-bottom:0}.ddi.on{background:rgba(154,205,50,.22);
+font-weight:700}.entry{width:100%;
+padding:16px;
+border:0;
+border-radius:12px;
+background:var(--ac);
+color:#fff;
+font-size:17px;
+font-weight:700;
+margin:4px 0 12px}.stp{display:flex;
+margin:4px 0 14px}.si{flex:1;
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:4px;
+position:relative;
+font-size:11px;
+color:var(--sub)}.si:not(:first-child)::before{content:"";
+position:absolute;
+top:13px;
+right:50%;
+width:100%;
+height:2px;
+background:var(--line)}.si.done::before,.si.cur::before{background:#9acd32}.sc{position:relative;
+z-index:1;
+width:26px;
+height:26px;
+border-radius:50%;
+background:var(--line);
+color:var(--sub);
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:700;
+font-size:13px}.si.cur .sc{background:#9acd32;
+color:#1c3300}.si.done .sc{background:#6aa81f;
+color:#fff}.si.cur .sl{color:var(--fg);
+font-weight:700}.up{position:fixed;
+right:14px;
+width:44px;
+height:44px;
+border-radius:50%;
+border:1px solid var(--line);
+background:var(--card);
+color:var(--fg);
+font-size:20px;
+line-height:1;
+padding:0;
+box-shadow:0 2px 8px rgba(0,0,0,.2);
+z-index:25;
+display:none;
+align-items:center;
+justify-content:center}.mci{width:24px;
+height:24px;
+border-radius:5px;
+object-fit:cover;
+flex:none}.ph1{background:var(--line);
+color:var(--sub);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:13px;
+font-weight:700}.mm .mn3{margin-left:auto;
+flex:none;
+color:var(--fg);
+font-size:13px}.mm .mn3.z{opacity:.4}.pg{display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:10px}.pc{text-align:center;
+border:1px solid var(--line);
+border-radius:12px;
+padding:10px 2px;
+min-width:0}.pl{font-size:12px;
+color:var(--sub)}.pp{font-size:28px;
+font-weight:700;
+color:var(--ac);
+line-height:1.3}.pn{font-size:13px;
+font-weight:700;
+white-space:nowrap}.mm .mt.gr{color:var(--gr)}.stwrap{margin:8px 0 0}.stwrap h2{margin:0 0 8px}.stg{display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:10px 10px;
+padding:12px}.sti{display:flex;
+align-items:center;
+gap:6px;
+min-width:0}.sic{width:22px;
+height:22px;
+border-radius:5px;
+display:flex;
+align-items:center;
+justify-content:center;
+background:var(--line);
+color:var(--sub);
+font-size:13px;
+flex:none;
+overflow:hidden;
+line-height:1}.sic img,.sic0 img,.ph0 img{width:100%;
+height:100%;
+object-fit:cover;
+display:block}.stn{flex:1;
+min-width:0;
+font-size:12px;
+font-weight:700;
+color:var(--gr);
+white-space:nowrap;
+overflow:hidden}.stc{flex:none;
+font-size:14px}.stc.z{opacity:.4}.sstrip{position:fixed;
+left:14px;
+bottom:calc(78px + env(safe-area-inset-bottom,0px));
+display:flex;
+flex-wrap:nowrap;
+align-items:center;
+gap:6px;
+z-index:22}.sbtn{position:relative;
+flex:none;
+width:44px;
+height:44px;
+border-radius:50%;
+border:1px solid var(--line);
+background:var(--card);
+box-shadow:0 2px 8px rgba(0,0,0,.2);
+display:flex;
+align-items:center;
+justify-content:center;
+user-select:none;
+-webkit-user-select:none;
+-webkit-touch-callout:none}.sbtn.on{border:2px solid var(--gr)}.sbtn.hl{outline:3px solid #3b82f6;
+outline-offset:1px}.sic0{width:100%;
+height:100%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:18px;
+font-weight:700;
+color:var(--fg);
+line-height:1;
+border-radius:50%;
+overflow:hidden}.sbd{position:absolute;
+top:-8px;
+right:-5px;
+min-width:16px;
+height:16px;
+padding:0 3px;
+border-radius:8px;
+background:var(--gr);
+color:#fff;
+font-size:10px;
+font-weight:700;
+display:flex;
+align-items:center;
+justify-content:center;
+line-height:1}.sbtn.big{width:44px;
+height:44px}.sbtn.grp.open{border-color:var(--gr);
+background:rgba(46,155,78,.15)}.sgw{position:relative;
+flex:none}.sgm{position:absolute;
+bottom:2px;
+left:50%;
+transform:translateX(-50%);
+font-size:9px;
+color:var(--sub);
+line-height:1}.spop{position:absolute;
+bottom:calc(100% + 10px);
+left:0;
+display:flex;
+gap:12px;
+z-index:24}.spop.r{left:auto;
+right:0}.spi{display:flex;
+flex-direction:column;
+align-items:center;
+gap:5px}.spl{font-size:10px;
+font-weight:700;
+color:var(--gr);
+white-space:nowrap;
+background:var(--bg);
+border:1px solid var(--line);
+border-radius:8px;
+padding:1px 6px}.mrow1{display:flex;
+justify-content:space-between;
+align-items:center;
+padding:5px 10px;
+margin:0 0 4px;
+border:1px solid var(--line);
+border-radius:8px;
+background:var(--bg);
+font-size:15px;
+line-height:1.4;
+cursor:pointer;
+user-select:none;
+-webkit-user-select:none}.mrow1:first-of-type{margin-top:0}.mrow1.open{background:rgba(154,205,50,.18);
+font-weight:700}.mc1{color:var(--sub);
+font-size:13px;
+font-weight:400}.m10{display:grid;
+grid-template-columns:repeat(8,minmax(0,1fr));
+gap:6px;
+padding:10px 12px}.m10 .mi{border-width:2px;
+border-radius:7px;
+cursor:pointer}.m10 .mi img,.m10 .mi .ph{border-radius:5px}.m10 .mi .ph{font-size:16px}.mi.el{border-color:#f5821f}.mi.sel{outline:2px solid var(--fg);
+outline-offset:1px}.rw .nmx.r9{color:var(--r9)}.rw .nmx.r8{color:var(--r8)}.rw .nmx.r7{color:var(--r7)}.rw .nmx.r6{color:var(--r6)}.bsp{flex:1}.bcnt{flex:none;
+font-size:14px;
+font-weight:700;
+color:var(--ac)}.tkn{font-size:16px;
+font-weight:700;
+color:var(--ac);
+white-space:nowrap}.xrow{display:flex;
+justify-content:space-between;
+align-items:center;
+padding:8px 10px;
+margin:0 0 6px;
+border:1px solid var(--line);
+border-radius:8px;
+background:var(--bg);
+font-size:15px;
+font-weight:700;
+cursor:pointer;
+user-select:none;
+-webkit-user-select:none}.xrow.open{border-color:#9acd32;
+background:rgba(154,205,50,.18)}.xt{flex:none;
+min-width:34px}.xdel{flex:none;
+border:0;
+background:none;
+color:var(--sub);
+font-size:20px;
+line-height:1;
+padding:0 4px}.xd{border:1px solid var(--line);
+border-radius:10px;
+margin:0 0 10px;
+overflow:hidden}.rec .xd{border:0;
+border-radius:0;
+margin:0}.xtop{display:grid;
+grid-template-columns:146px minmax(0,1fr);
+grid-template-rows:34px 34px;
+gap:4px 8px;
+padding:10px 12px}.xmap{grid-column:1;
+grid-row:1 / 3;
+border:1px dashed var(--line);
+border-radius:10px}.xbx{grid-column:2;
+border:1px solid var(--line);
+border-radius:10px;
+display:flex;
+align-items:center;
+justify-content:flex-start;
+padding:0 6px;
+white-space:nowrap;
+min-width:0;
+overflow:hidden}.xbi{display:flex;
+align-items:baseline;
+gap:3px}.xbx .xl{flex:none;
+width:28px;
+font-size:13px;
+font-weight:700}.xc{flex:none;
+display:inline-flex;
+align-items:baseline;
+gap:1px}.n3{display:inline-flex;
+align-items:baseline}.dg{display:inline-block;
+width:10px;
+text-align:center;
+font-size:17px;
+font-weight:700;
+line-height:1;
+font-variant-numeric:tabular-nums}.xu2{flex:none;
+width:13px;
+text-align:center;
+font-size:12px;
+font-weight:700}.xsl{flex:none;
+width:8px;
+text-align:center;
+color:var(--sub);
+font-weight:700}.xg{display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:4px 12px}.xgs{padding:6px 0;
+border-bottom:1px solid var(--line)}.xgs:last-child{border-bottom:0}.pmh4{display:flex;
+align-items:baseline;
+gap:12px;
+padding:2px 0 8px;
+white-space:nowrap;
+overflow:hidden}.pmh4 .pn1{font-size:18px;
+font-weight:700;
+flex:0 1 auto;
+min-width:0;
+overflow:hidden;
+text-overflow:ellipsis}.pmh4 .pn2,.pmh4 .pn3{font-size:13px;
+font-weight:700;
+flex:none}.gauge{flex:1;
+display:flex;
+gap:2px;
+margin:0 10px;
+min-width:0}.gc{flex:1;
+min-width:0;
+height:14px;
+border-radius:2px;
+background:var(--line)}.gc.b{background:#3b82f6}.gc.o{background:#f5821f}.nmx.gr{color:var(--gr)}.stk{position:sticky;
+top:env(safe-area-inset-top,0px);
+z-index:15;
+display:flex;
+justify-content:flex-end;
+align-items:center;
+padding:8px 14px;
+margin:0 0 10px;
+background:var(--card);
+border:1px solid var(--line);
+border-radius:12px;
+box-shadow:0 2px 8px rgba(0,0,0,.12)}.pool{scroll-margin-top:calc(68px + env(safe-area-inset-top,0px))}.fab{position:fixed;
+left:14px;
+bottom:calc(20px + env(safe-area-inset-bottom,0px));
+width:44px;
+height:44px;
+border-radius:50%;
+border:1px solid var(--line);
+background:var(--card);
+color:var(--fg);
+font-size:20px;
+line-height:1;
+padding:0;
+box-shadow:0 2px 8px rgba(0,0,0,.2);
+z-index:29;
+display:none;
+align-items:center;
+justify-content:center}.fmenu{position:fixed;
+left:14px;
+bottom:calc(72px + env(safe-area-inset-bottom,0px));
+z-index:28;
+display:none;
+flex-direction:column;
+align-items:flex-start;
+gap:12px}.fbk{position:fixed;
+left:0;
+right:0;
+top:0;
+bottom:0;
+background:rgba(0,0,0,.25);
+z-index:27;
+display:none}.fmi{display:flex;
+align-items:center;
+gap:10px;
+border:0;
+background:none;
+padding:0;
+color:var(--fg)}.fmc{width:44px;
+height:44px;
+border-radius:50%;
+border:1px solid var(--line);
+background:var(--card);
+box-shadow:0 2px 8px rgba(0,0,0,.2);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:20px;
+line-height:1;
+flex:none}.fml{background:var(--card);
+border:1px solid var(--line);
+border-radius:999px;
+padding:6px 14px;
+font-size:14px;
+font-weight:700;
+white-space:nowrap;
+box-shadow:0 2px 8px rgba(0,0,0,.2)}.fmi.on .fmc{border:2px solid var(--gr)}.fmi.on .fml{color:var(--gr);
+border-color:var(--gr)}.up span{display:inline-block}.up .dn{transform:rotate(180deg)}
+/* 探索中カメラ */
+.camera-panel{margin:0 0 12px}
+.camera-panel .card{margin:0}
+.camera-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.camera-head strong{font-size:13px}
+.camera-video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#111;border-radius:9px}
+.camera-controls{display:flex;gap:8px;margin-top:8px}
+.camera-controls button{flex:1;border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:9px 6px;font-size:13px}
+.camera-controls button.main{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:700}
+.camera-status{font-size:11px;color:var(--sub);margin:6px 0 0}
+.camera-workflow{min-width:0}
+@media (orientation:landscape) and (min-width:600px){
+ body{max-width:none;padding-left:16px;padding-right:16px}
+ #app{max-width:none}
+ .stp,.stk{width:calc(100% - 250px)}
+ .camera-workflow{width:calc(100% - 250px);margin-left:0}
+ .camera-panel{position:fixed;right:14px;top:70px;width:220px;max-height:calc(100vh - 92px);overflow:auto;z-index:18}
+ .camera-video{aspect-ratio:4/3}
 }
-header {
-  padding: 14px;
-  display: flex;
-  justify-content: space-between;
-  border-bottom: 1px solid #394255;
-}
-h1 { font-size: 22px; margin: 0; }
-main {
-  display: grid;
-  grid-template-columns: 1.7fr 1fr;
-  gap: 12px;
-  padding: 12px;
-}
-section {
-  background: #202635;
-  border: 1px solid #394255;
-  border-radius: 12px;
-  padding: 12px;
-  min-width: 0;
-}
-h2 { font-size: 16px; margin-top: 0; }
-table { width: 100%; table-layout: fixed; border-collapse: collapse; }
-th, td {
-  padding: 9px 5px;
-  text-align: left;
-  border-bottom: 1px solid #394255;
-  white-space: nowrap;
-  word-break: keep-all;
-  overflow-wrap: normal;
-  font-size: clamp(10px, 1.5vw, 15px);
-}
-th { color: #b8c3d8; }
-th:first-child { width: 30%; }
-th:nth-child(2), th:nth-child(3) { width: 35%; }
-video {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  background: #090c12;
-  border-radius: 10px;
-}
-button {
-  width: 100%;
-  padding: 13px;
-  margin-top: 8px;
-  border: 0;
-  border-radius: 9px;
-  background: #76d39b;
-  color: #102017;
-  font-size: 15px;
-  font-weight: bold;
-}
-button.secondary { background: #39445a; color: white; }
-button:disabled { opacity: .5; }
-.hint { color: #bac4d7; font-size: 12px; line-height: 1.5; }
-.unconfirmed {
-  margin-top: 14px;
-  padding: 10px;
-  border: 1px dashed #7a8498;
-  border-radius: 9px;
-}
-@media (orientation: portrait) {
-  main { grid-template-columns: 1fr; }
-}
-</style>
-</head>
-<body>
-<header>
-  <h1>探索ツアー記録</h1>
-  <span id="status">カメラ未起動</span>
-</header>
-<main>
-  <section>
-    <h2>記録一覧</h2>
-    <table>
-      <thead>
-        <tr>
-          <th>モンスター名・狩猟数</th>
-          <th>素材①</th>
-          <th>素材②</th>
-        </tr>
-      </thead>
-      <tbody id="records">
-        <tr>
-          <td colspan="3">まだ記録はありません</td>
-        </tr>
-      </tbody>
-    </table>
-    <div class="unconfirmed">
-      <strong>未確認</strong>
-      <div id="unconfirmedCount">0件</div>
-    </div>
-  </section>
-  <section>
-    <h2>カメラ映像</h2>
-    <video id="preview" autoplay muted playsinline></video>
-    <button id="start">カメラを起動</button>
-    <button id="stop" class="secondary" disabled>カメラを停止</button>
-    <p id="message" class="hint">
-      カメラを起動して使用を許可してください。
-    </p>
-    <p class="hint">
-      現在はカメラの動作確認用です。
-      素材の自動認識は次の段階で追加します。
-    </p>
-  </section>
-</main>
-<script>
-const video = document.getElementById("preview");
-const start = document.getElementById("start");
-const stop = document.getElementById("stop");
-const status = document.getElementById("status");
-const message = document.getElementById("message");
-let stream = null;
 
-start.onclick = async () => {
-  try {
-    if (!navigator.mediaDevices?.getUserMedia) {
-      throw new Error("カメラを利用できません。HTTPSで開いてください。");
-    }
-    start.disabled = true;
-    message.textContent = "カメラに接続しています...";
-    stream = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: { ideal: "environment" } },
-      audio: false
-    });
-    video.srcObject = stream;
-    await video.play();
-    status.textContent = "カメラ起動中";
-    status.style.color = "#76d39b";
-    message.textContent = "カメラが起動しました！";
-    stop.disabled = false;
-  } catch (error) {
-    message.textContent = error.message || "カメラを起動できませんでした。";
-    start.disabled = false;
-  }
-};
-
-stop.onclick = () => {
-  if (stream) stream.getTracks().forEach(track => track.stop());
-  stream = null;
-  video.srcObject = null;
-  status.textContent = "カメラ停止中";
-  message.textContent = "カメラを停止しました。";
-  start.disabled = false;
-  stop.disabled = true;
-};
-
-document.addEventListener("visibilitychange", () => {
-  if (document.hidden && stream) {
-    stream.getTracks().forEach(track => track.stop());
-    stream = null;
-    video.srcObject = null;
-    status.textContent = "カメラ停止中";
-    message.textContent = "画面を離れたためカメラを停止しました。戻ったら再起動してください。";
-    start.disabled = false;
-    stop.disabled = true;
-  }
-});
-</script>
-</body>
-</html>
+</style></head><body><h1>探索ツアー記録表</h1><div id="app"></div><div id="st"></div><input type="file" accept="image/*" id="file" hidden><script>(function(){var MAPS=["大社跡","水没林","寒冷群島","砂原","溶岩洞","密林","城塞高地"];var S={rows:[],master:{monsters:[],mats:{}}},KEY="tourlog:v4";var step=1,map=null,hmap=null,tab="mon",fmap="全て",mfilter=[],tabEl=null,expMon={},sortMode="std",openMenu=null,lastRec=null,insts=[],setCnt={},openGroup=null,selMon={},openRec=null,lastLong=0,lpHold=false,qmon="",rfilter=[],edit=false,target=null,newName="",newMaps=[],newMats=[],msg="";var app=document.getElementById("app"),st=document.getElementById("st"),fileIn=document.getElementById("file");var cameraStream=null,cameraStatusEl=null,cameraButtonEl=null;function h(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function tap(el,fn){var t=0;el.addEventListener("pointerup",function(e){t=Date.now();fn(e)});el.addEventListener("click",function(e){if(Date.now()-t<700)return;fn(e)})}
+function findMon(m,n){for(var i=0;i<m.monsters.length;i++)if(m.monsters[i].name===n)return m.monsters[i];return null}
+function migrate(o){o=o||{};o.rows=o.rows||[];var m=o.master=o.master||{};m.monsters=m.monsters||[];m.mats=m.mats||{};return o}
+var T=`オサイズチ|02|鎌鼬竜の厚皮8,鎌鼬竜の厚毛8,鎌鼬竜の砥刃尾8,幻鳥竜玉9,鳥竜玉7
+ドスバギィ|2|眠狗竜の厚皮8,眠狗竜の尖爪8,卒倒昏睡袋8,幻鳥竜玉9,偉大なトサカ8,鳥竜玉7
+クルルヤック|03145|掻鳥の厚鱗8,掻鳥の厚皮8,掻鳥の特大飾り羽8,穿つ巨大クチバシ8,幻鳥竜玉9,鳥竜玉7
+ドスフロギィ|0145|毒狗竜の厚皮8,毒狗竜の堅腕甲6,劇烈毒袋8,幻鳥竜玉9,偉大なクチバシ8,鳥竜玉7
+アオアシラ|016|青熊獣の重殻8,青熊獣の豪剛毛8,青熊獣の重腕甲8,大獣玉9,獣玉7
+ウルクスス|26|白兎獣の豪剛毛8,白兎獣の重腹甲8,白兎獣の剛凍爪8,大獣玉9,白兎獣の地獄耳8,獣玉7
+ラングロトラ|346|赤甲獣の重殻8,赤甲獣の剛爪8,赤甲獣の大蛇腹甲8,濃縮麻痺袋8,大獣玉9,獣玉7
+アケノシルム|025|傘鳥の厚鱗8,傘鳥の特上羽鱗8,傘鳥の紅嘴8,業炎袋8,幻鳥竜玉9,鳥竜玉7,傘鳥の華鶏冠8
+ロアルドロス|145|水獣の厚鱗8,水獣の剛爪8,海綿質の厚皮8,イカしたトサカ8,水獣の靱尾8,特大水袋8,大竜玉9
+ボルボロス|3|土砂竜の重殻8,土砂竜の重甲8,土砂竜の剛爪8,土砂竜の重頭殻8,土砂竜の靱尾8,豊沃なドロ6,大竜玉9
+ダイミョウザザミ|0315|盾蟹の重殻8,盾蟹の剛爪8,極上黒真珠8,古びた真紅の角8
+フルフル|24|真珠色の艶皮8,怪しげな重牙8,特撰アルビノ8,雷電袋8,大竜玉9,竜玉7,アルビノの霜降り6
+ヨツミワドウ|0245|河童蛙の厚皮8,河童蛙の苔重甲8,河童蛙の剛嘴8,特大水袋8,河童蛙の特上皿8
+ビシュテンゴ|015|天狗獣の豪剛毛8,天狗獣の豪腕羽8,天狗獣の剛爪8,天狗獣の重頭襟8,獣玉7,大獣玉9,天狗獣の重尾甲8
+ビシュテンゴ亜種|036|緋天狗獣の豪剛毛8,緋天狗獣の豪腕羽8,緋天狗獣の剛爪8,緋天狗獣の重頭襟8,獣玉7,大獣玉9,緋天狗獣の重尾甲8
+プケプケ|031|毒妖鳥の厚鱗8,毒妖鳥の重殻8,毒妖鳥の剛翼8,毒妖鳥の特大喉袋8,毒妖鳥の靱尾8,劇烈毒袋8,幻鳥竜玉9,鳥竜玉7
+ジュラトドス|1|泥魚竜の重殻8,泥魚竜の厚鱗8,泥魚竜の重牙8,泥魚竜の特上ヒレ8,特大水袋8,大竜玉9
+バサルモス|34|岩竜の重殻8,岩竜の重胸殻8,岩竜の剛翼8,岩竜の靱尾8,劇烈毒袋8,業炎袋8,岩竜の天殻9,岩竜の涙7,大竜玉9
+イソネミクニ|214|人魚竜の厚鱗8,人魚竜の重殻8,人魚竜の荒髪ヒレ8,人魚竜のゆめみ粉8,大竜玉9,人魚竜の剛鉤爪8
+イソネミクニ亜種|26|氷人魚竜の凍鱗8,氷人魚竜の凍殻8,氷人魚竜の髪ヒレ8,瞬間凍結袋8,大竜玉9,氷人魚竜の凍爪8
+リオレイア|03145|雌火竜の厚鱗8,雌火竜の重殻8,雌火竜の厚翼膜8,雌火竜の秘棘8,業炎袋8,雌火竜の紅玉7,雌火竜の天鱗9,火竜の剛翼爪8,火竜の延髄6
+リオレイア希少種|03145|金火竜の厚鱗8,金火竜の重殻8,金火竜の厚翼膜8,金火竜の秘棘8,火竜の煌液8,雌火竜の紅玉7,雌火竜の天鱗9
+ベリオロス|26|氷牙竜の重殻8,氷牙竜の厚毛皮8,氷牙竜の剛爪8,氷牙竜の重棘8,氷牙竜の靱尾8,瞬間凍結袋8,大竜玉9,琥珀色の重牙8
+トビカガチ|015|飛雷竜の厚毛皮8,飛雷竜の厚鱗8,飛雷竜の剛爪8,飛雷竜の雷光針8,雷電袋8,大竜玉9,飛雷竜の厚皮膜8
+マガイマガド|024|怨虎竜の厚鱗8,怨虎竜の重殻8,怨虎竜の覇腕刃8,怨虎竜の獄刀殻8,怨虎竜の靱槍刃尾8,怨虎竜の魂魄結晶8,怨虎竜の紫玉7,怨虎竜の禍玉9,怨虎竜の獄兜角8
+怨嗟マガイマガド|0146|積怨の禍鱗8,怨虎竜の鎧重殻8,憤怨迸る業腕刃8,怨嗟呻く鎧刀殻8,怨虎竜の豪槍刃尾8,怨虎竜の閻結晶8,怨虎竜の宿望瞳9,怨恨纏いし隻兜角8
+アンジャナフ|031456|蛮顎竜の厚毛皮8,蛮顎竜の厚鱗8,蛮顎竜の重鼻骨8,蛮顎竜の靱尾8,蛮顎竜の宝玉7,蛮顎竜の天鱗9,業炎袋8,蛮顎竜の重牙8
+ナルガクルガ|015|迅竜の豪黒毛8,迅竜の厚鱗8,迅竜の重牙8,迅竜の剛刃翼8,迅竜の重尾棘8,迅竜の靱尾8,迅竜の延髄7,迅竜の天鱗9,大竜玉9
+タマミツネ|0215|泡狐竜の厚鱗8,泡狐竜の紫剛毛8,泡狐竜の剛爪8,泡立つ濃滑液8,泡狐竜の紫靱尾8,泡狐竜の水玉7,泡狐竜の天鱗9,泡狐竜の特錦ヒレ8
+ゴシャハギ|26|雪鬼獣の凍剛毛8,雪鬼獣の特上皮8,雪鬼獣の重腕甲8,しゃっこい重氷塊8,瞬間凍結袋8,大獣玉9,大雪鬼胆8,雪鬼獣の剛拳爪8,雪鬼獣の剛角8
+ガランゴルム|16|剛纏獣の重殻8,剛纏獣の厚鱗8,特濃体肥液8,剛纏獣の重牙8,剛纏獣の重鍬尾8,大獣玉9,剛纏獣の剛壁拳8
+ショウグンギザミ|14|鎌蟹の重殻8,鎌蟹の重脚8,鎌蟹の剛爪8,極上黒真珠8,重竜頭殻8
+リオレウス|046|火竜の厚鱗8,火竜の重殻8,火竜の剛翼8,業炎袋8,火竜の靱尾8,火竜の紅玉7,火竜の天鱗9,火竜の剛翼爪8,火竜の延髄6
+リオレウス希少種|046|銀火竜の厚鱗8,銀火竜の重殻8,銀火竜の剛翼8,銀火竜の靱尾8,火竜の煌液8,火竜の紅玉7,火竜の天鱗9
+オロミドロ|031|泥翁竜の厚鱗8,泥翁竜の重殻8,泥翁竜の豪毛ヒレ8,泥翁竜の仙人髭8,泥翁竜の鞭尾8,黄金色の純粘泥土8,泥翁竜の黄玉7,泥翁竜の天鱗9,泥翁竜の剛爪8
+オロミドロ亜種|4|溶翁竜の厚鱗8,溶翁竜の重殻8,溶翁竜の豪毛ヒレ8,溶翁竜の剛靱髭8,溶翁竜の鞭尾8,炎熱の溶岩泥土8,溶翁竜の天鱗9,溶翁竜の剛爪8
+ジンオウガ|0156|雷狼竜の重殻8,雷狼竜の雷電毛8,雷狼竜の雷電殻8,雷狼竜の靱尾8,雷狼竜の碧玉7,雷狼竜の天玉9,雷狼竜の剛角8,雷狼竜の剛爪8
+ルナガロン|0256|氷狼竜の重殻8,氷狼竜の厚鱗8,氷狼竜の剛朱爪8,凍てつく狼重牙8,氷狼竜の雹蒼核8,氷狼竜の秘氷玉9,氷狼竜の靱尾殻8
+ライゼクス|015|電竜の厚鱗8,電竜の重棘殻8,電竜の超電膜8,超高圧電甲8,電竜の重冠甲8,電竜の鋏刃尾8,電竜の天鱗9,電竜の剛翼爪8
+エスピナス|056|棘竜の厚鱗8,棘竜の重殻8,棘竜の濃毒血8,棘竜の靱尾8,棘竜の秘棘8,棘竜の天鱗9,棘竜の剛角8
+エスピナス亜種|6|棘茶竜の厚鱗8,棘茶竜の重殻8,棘茶竜の濃重酸8,棘茶竜の靱尾8,棘茶竜の秘棘8,棘茶竜の天鱗9,棘茶竜の剛角8
+ゴア・マガラ|0156|黒触竜の重殻8,黒触竜の厚鱗8,黒触竜の剛惨爪8,黒触竜の暗黒翼8,黒触竜の靱尾8,黒触竜の天鱗9,黒触竜の剛触角8
+渾沌ゴア・マガラ|0156|渾沌の竜鱗8,黒触竜の重殻8,黒触竜の剛惨爪8,二律を纏う乱翼8,背反する双逆鱗9,相克の変異角8,天廻龍の剛角8,天廻龍の天鱗9,天廻龍の剛浄爪8,天廻龍の重殻8,黒触竜の靱尾8
+セルレギオス|036|千刃竜の斬刃鱗8,千刃竜の破刃8,千刃竜の閃裂爪8,千刃竜の斬翼爪8,千刃竜の絶槍尾8,千刃竜の鏡玉9,千刃竜の断刀角8
+ティガレックス|2346|轟竜の重殻8,轟竜の厚鱗8,轟竜の剛爪8,轟竜の重牙8,轟竜の靱尾8,大竜玉9,轟竜の天鱗9,轟竜のアギト7
+ディアブロス|3|角竜の重殻8,角竜の重甲8,角竜の重尾甲8,角竜の延髄6,大竜玉9,堅牢なねじれた角8
+ヤツカダキ|34|妃蜘蛛の重殻8,妃蜘蛛の艶絹糸8,妃蜘蛛の爛灯腹8,妃蜘蛛の剛爪8,妃蜘蛛の重鉤棘8
+ヤツカダキ亜種|46|熾妃蜘蛛の重殻8,熾妃蜘蛛の艶絹糸8,熾妃蜘蛛の眩灯腹8,熾妃蜘蛛の剛爪8,熾妃蜘蛛の重鉤棘8
+クシャルダオラ|2356|鋼龍の重殻8,鋼の厚龍鱗8,鋼龍の剛爪8,鋼龍の剛翼8,鋼龍の靱尾8,鋼龍の宝玉7,古龍の大宝玉9,鋼龍の剛角8,古龍の浄血8
+オオナズチ|0156|霞龍の特上皮8,霞龍の剛爪8,霞龍の剛翼8,霞龍の靱尾8,霞龍の宝玉7,古龍の大宝玉9,霞龍の剛角8,古龍の浄血8
+テオ・テスカトル|346|炎王龍の重殻8,獄炎の厚龍鱗8,炎王龍のたてがみ6,炎龍の剛爪8,炎王龍の靱尾8,炎龍の宝玉7,古龍の大宝玉9,炎王龍の剛角8,炎龍の剛翼8,炎龍の塵粉6,古龍の浄血8
+メル・ゼナ|046|爵銀龍の重殻8,爵銀龍の厚鱗8,爵銀龍の重牙8,精気食む噛生虫8,爵銀龍の三又尾8,爵銀龍の紅血玉9,爵銀龍の剛角8,爵銀龍の剛翼8
+原初メル・ゼナ|046|爵銀龍の無垢殻8,原初の寵鱗8,爵銀龍の麗牙8,狂淵の噛生虫8,刻を穿つ矛尾8,刻冥の龍血玉9,爵銀龍の銀角8,銀光の盾翼8
+シャガルマガラ|6|天廻龍の重殻8,天廻龍の厚鱗8,天廻龍の剛浄爪8,天廻龍の靱尾8,天廻龍の剛角8,天廻龍の天鱗9,天廻龍の光虹翼8
+イヴェルカーナ|0231456|氷晶の厚龍鱗8,冰龍の重殻8,冰龍の剛爪8,冰龍の剛翼8,冰龍の靱尾8,冰龍の零玉9,冰龍の冠角8,古龍の浄血8
+ラージャン|0231456|金獅子の黒荒毛8,金獅子の剛爪8,金獅子の重牙8,黄金の煌毛8,大獣玉9,金獅子の剛角8,金獅子の尻尾6
+激昂ラージャン|0231456|金獅子の怒髪天8,金獅子の剛爪8,金獅子の重牙8,黄金の煌毛8,ラージャンハート8,羅刹の金剛角8
+バゼルギウス|0231456|爆鱗竜の厚鱗8,爆鱗竜の重殻8,爆鱗竜の剛爪8,爆鱗竜の爆腺束8,爆鱗竜の剛翼8,爆鱗竜の宝玉7,爆鱗竜の天鱗9,爆鱗竜の重尾8
+紅蓮バゼルギウス|0231456|紅蓮にゆれる銀殻8,爆鱗竜の厚鱗8,爆鱗竜の剛爪8,凝縮された爆腺液8,天を焦がす銀翼8,爆鱗竜の宝玉7,爆鱗竜の天鱗9,爆鱗竜の重尾8
+赫耀バルファルク|0231456|奇絶の赫煌殻8,赫揺れる厚龍鱗8,天彗龍の剛爪8,天彗龍の大背尖甲8,天彗龍の旋尾8,煉獄滾る赫耀液8,赫星招く龍氣玉7,赫星招く龍神玉9,赫赫の撃槍翼8`;var RM={},TD=T.split("\n").map(function(l){var p=l.split("|");return{n:p[0],m:p[1].split("").map(function(i){return MAPS[i]}),k:p[2].split(",").map(function(x){var nm=x.slice(0,-1);RM[nm]=+x.slice(-1);return nm})}});function buildMaster(){var m={monsters:[],mats:{}};TD.forEach(function(d){m.monsters.push({name:d.n,maps:d.m.slice(),icon:null});m.mats[d.n]=d.k.map(function(n){return{name:n,icon:null}})});return m}
+var SETTLE=[{n:"竜のナミダ",e:"💧",maps:MAPS,mons:[]},{n:"竜の大粒ナミダ",e:"🌊",maps:MAPS,mons:[]},{n:"牙獣のナミダ",e:"",maps:MAPS,mons:[]},{n:"牙獣の大粒ナミダ",e:"",maps:MAPS,mons:[]},{n:"輝く尻子玉",e:"✨",maps:["大社跡","寒冷群島","溶岩洞","密林"],mons:["ヨツミワドウ"]},{n:"魂揺らめく尻子玉",e:"🔮",maps:["大社跡","寒冷群島","溶岩洞","密林"],mons:["ヨツミワドウ"]},{n:"兵隊のフェロモン",e:"🐜",maps:["砂原","溶岩洞"],mons:["ヤツカダキ"]},{n:"女王のフェロモン",e:"👑",maps:["砂原","溶岩洞","城塞高地"],mons:["ヤツカダキ","ヤツカダキ亜種"]},{n:"龍秘宝",e:"💎",maps:MAPS,mons:[]},{n:"いにしえの龍秘宝",e:"🏺",maps:MAPS,mons:[]}];function ensureSettle(){var m=S.master,ch=false;m.settle=m.settle||[];SETTLE.forEach(function(it){if(!m.settle.some(function(x){return x.name===it.n})){m.settle.push({name:it.n,icon:null});ch=true}});if(ch){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+return ch;}
+function setObj(n){var l=S.master.settle||[];for(var i=0;i<l.length;i++)if(l[i].name===n)return l[i];return{name:n,icon:null}}
+function settleTotals(){var t={};S.rows.forEach(function(r){(r.settle||[]).forEach(function(x){t[x.name]=(t[x.name]||0)+x.n})});return t;}
+var RENAMES=[{"泥翁竜の靱尾":"泥翁竜の鞭尾"}];function applyRenames(){var v=S.renV||0;if(v>=RENAMES.length)return false;for(var i=v;i<RENAMES.length;i++){var mp=RENAMES[i];function fx(a){if(!a)return;a.forEach(function(x){if(mp[x.name])x.name=mp[x.name]});var seen={},out=[];a.forEach(function(x){if(seen[x.name])seen[x.name].n+=x.n;else{seen[x.name]=x;out.push(x)}});a.length=0;out.forEach(function(x){a.push(x)});}
+S.rows.forEach(function(r){fx(r.drops);fx(r.loot);(r.mons||[]).forEach(function(x){fx(x.drops)})});Object.keys(S.master.mats).forEach(function(k){var l=S.master.mats[k],seen={},out=[];l.forEach(function(x){if(mp[x.name])x.name=mp[x.name];if(seen[x.name]){if(!seen[x.name].icon&&x.icon)seen[x.name].icon=x.icon}else{seen[x.name]=x;out.push(x)}});S.master.mats[k]=out;});}
+S.renV=RENAMES.length;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+return true;}
+var idb=null,idbOK=false,ICONS={};function iconKeys(cb){S.master.monsters.forEach(function(x){cb("mon:"+x.name,x)});Object.keys(S.master.mats).forEach(function(k){S.master.mats[k].forEach(function(x){cb("mat:"+x.name,x)})});(S.master.settle||[]).forEach(function(x){cb("set:"+x.name,x)});}
+function idbPut(k,v){if(!idb)return;try{var tx=idb.transaction("icons","readwrite");tx.objectStore("icons").put(v,k);tx.onerror=function(){st.textContent="⚠ アイコンを保存できませんでした"}}catch(e){st.textContent="⚠ アイコンを保存できませんでした"}}
+function initIcons(){try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+try{var rq=indexedDB.open("tourlog-icons",1);rq.onupgradeneeded=function(){rq.result.createObjectStore("icons")};rq.onerror=function(){};rq.onsuccess=function(){idb=rq.result;var out={},cur=idb.transaction("icons","readonly").objectStore("icons").openCursor();cur.onsuccess=function(){var c=cur.result;if(c){out[c.key]=c.value;c.continue();return}
+ICONS=out;iconKeys(function(k,x){if(x.icon&&!ICONS[k]){ICONS[k]=x.icon;idbPut(k,x.icon)}});iconKeys(function(k,x){if(ICONS[k])x.icon=ICONS[k]});idbOK=true;render();save();};cur.onerror=function(){};};}catch(e){}}
+function lsGet(){try{var v=localStorage.getItem(KEY);if(v){var o=JSON.parse(v);if(o&&o.rows)return migrate(o)}}catch(e){}return null}
+function stripIcon(k,v){return k==="icon"?undefined:v}
+function save(){var ok=true;try{localStorage.setItem(KEY,JSON.stringify(S,idbOK?stripIcon:null))}catch(e){ok=false}
+st.textContent=ok?"端末内に保存しました":"⚠ 端末の保存容量が足りず、保存できませんでした";}
+function count(m){return S.rows.filter(function(r){return r.map===m}).length}
+function mats(n){return S.master.mats[n]||(S.master.mats[n]=[])}
+function rar(n){return RM[n]||8}
+function byRar(a,g){return a.map(function(x,i){return{x:x,i:i,r:rar(g(x))}}).sort(function(p,q){return p.r-q.r||p.i-q.i}).map(function(o){return o.x})}
+function monStr(m){return m.name+"×"+m.n+(m.drops&&m.drops.length?"("+m.drops.map(function(d){return d.name+"×"+d.n}).join("、")+")":"")}
+function iconEl(icon,name){if(icon){var i=h("img","ic");i.src=icon;i.alt="";return i}
+return h("div","ph",name.charAt(0));}
+function panel(o){var p=h("div","p "+(o.cls||"")+(o.n>0?" on":"")+(o.hl?" hl":""));p.appendChild(iconEl(o.icon,o.label));p.appendChild(h("div","nm"+(o.rar?" r"+o.rar:""),o.label));if((o.n>0||o.always)&&!edit){var c=h("div","ctl"),mi=h("button",null,"−"),pl=h("button",null,"＋");mi.onclick=function(e){e.stopPropagation();o.dec()};pl.onclick=function(e){e.stopPropagation();o.inc()};c.appendChild(mi);c.appendChild(h("b",null,String(o.n)));c.appendChild(pl);p.appendChild(c);}   
+p.onclick=o.tap;return p;}
+function editToggle(){var b=h("button","link",edit?"編集を終える":"編集(アイコン設定・削除)");b.onclick=function(){edit=!edit;target=null;render()};return b;}
+function toSquare(blob,size){return new Promise(function(res,rej){var u=URL.createObjectURL(blob),im=new Image();im.onload=function(){var s=Math.min(im.width,im.height),c=document.createElement("canvas");size=size||96;c.width=c.height=size;c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,size,size);URL.revokeObjectURL(u);c.toBlob(function(b){b?res(b):rej()},"image/webp",0.9);};im.onerror=function(){rej()};im.src=u;});}
+function blobToData(b){return new Promise(function(res,rej){var f=new FileReader();f.onload=function(){res(f.result)};f.onerror=rej;f.readAsDataURL(b)})}
+function setIcon(blob){if(!target){st.textContent="先にパネルを選んでください";return}
+var t=target;toSquare(blob,t.kind==="mat"?64:96).then(function(b){return blobToData(b);}).then(function(v){t.obj.icon=v;if(t.kind==="mat"){Object.keys(S.master.mats).forEach(function(k){S.master.mats[k].forEach(function(x){if(x.name===t.obj.name)x.icon=v})})}var key=({mon:"mon:",mat:"mat:",set:"set:"})[t.kind]+t.obj.name;ICONS[key]=v;idbPut(key,v);st.textContent="アイコンを設定しました";save();render()}).catch(function(){st.textContent="画像を設定できませんでした"});}
+document.addEventListener("paste",function(e){if(!target||!e.clipboardData)return;var it=e.clipboardData.items||[];for(var i=0;i<it.length;i++){if(it[i].kind==="file"&&it[i].type.indexOf("image/")===0){e.preventDefault();setIcon(it[i].getAsFile());return}}});fileIn.onchange=function(){if(fileIn.files[0])setIcon(fileIn.files[0]);fileIn.value=""};function pasteBtn(){if(!(navigator.clipboard&&navigator.clipboard.read)){st.textContent="この環境では直接貼り付けできません。「画像を選ぶ」を使ってください";return}
+navigator.clipboard.read().then(function(items){for(var i=0;i<items.length;i++)for(var j=0;j<items[i].types.length;j++){var ty=items[i].types[j];if(ty.indexOf("image/")===0){items[i].getType(ty).then(setIcon);return}}
+st.textContent="クリップボードに画像がありません";}).catch(function(){st.textContent="貼り付けできませんでした。「画像を選ぶ」を使ってください"});}
+function toolbar(){if(!edit)return null;var t=h("div","tb");if(!target){t.appendChild(h("div","hint","アイコンを付けたいパネルをタップしてください。"));return t}
+t.appendChild(h("div",null,"選択中: "+target.obj.name));var bar=h("div","bar"),b1=h("button","btn sm","📋 貼り付け"),b2=h("button","btn sm","画像を選ぶ"),b3=h("button","btn sm","削除");b1.onclick=pasteBtn;b2.onclick=function(){fileIn.click()};b3.onclick=function(){if(!confirm(target.obj.name+" を削除しますか？"+(target.kind==="mat"?"(他のモンスターの同名の素材も消えます)":"")))return;if(target.kind==="mat"){var nm=target.obj.name;Object.keys(S.master.mats).forEach(function(k){S.master.mats[k]=S.master.mats[k].filter(function(x){return x.name!==nm})});insts.forEach(function(i){delete i.drops[nm];delete i.loot[nm]})}else{var i=target.list.indexOf(target.obj);if(i>=0)target.list.splice(i,1);delete S.master.mats[target.obj.name];insts=insts.filter(function(i){return i.name!==target.obj.name})}
+target=null;save();render();};bar.appendChild(b1);bar.appendChild(b2);if(target.kind==="mon"||target.kind==="mat")bar.appendChild(b3);t.appendChild(bar);if(target.kind==="mon"){t.appendChild(h("div","hint","出現するマップ"));var cs=h("div","chips");MAPS.forEach(function(m){var c=h("button","chip"+(target.obj.maps.indexOf(m)>=0?" on":""),m);c.onclick=function(){var a=target.obj.maps,i=a.indexOf(m);if(i>=0)a.splice(i,1);else a.push(m);save();render()};cs.appendChild(c);});t.appendChild(cs);}
+return t;}
+var upEl=null,poolEl=null,fabEl=null,fabMenu=null,fabBk=null,fabOpen=false,upGl=document.createElement("span");upGl.textContent="⇧";if(document.body){upEl=document.createElement("button");upEl.className="up";upEl.appendChild(upGl);upEl.onclick=function(){try{if(step===2&&poolEl&&poolEl.scrollIntoView){poolEl.scrollIntoView({behavior:"smooth",block:"start"});return}
+window.scrollTo({top:0,behavior:"smooth"});}catch(e){try{window.scrollTo(0,0)}catch(e2){}}};document.body.appendChild(upEl);}
+var NAVS=[["ホーム",1,"🏠"],["マップ",7,"🗺️"],["モンスター",8,"🐉"],["進捗",9,"📊"]];function updateFab(){if(!fabEl)return;var on=step===1||step>=7;if(!on)fabOpen=false;fabEl.style.display=on?"flex":"none";fabMenu.style.display=on&&fabOpen?"flex":"none";fabBk.style.display=on&&fabOpen?"block":"none";for(var i=0;i<fabMenu.children.length;i++)fabMenu.children[i].className="fmi"+(NAVS[i][1]===step?" on":"");}
+if(document.body){fabBk=document.createElement("div");fabBk.className="fbk";fabEl=document.createElement("button");fabEl.className="fab";fabEl.textContent="☰";fabMenu=document.createElement("div");fabMenu.className="fmenu";NAVS.forEach(function(it){var b=document.createElement("button"),ci=document.createElement("span"),lb=document.createElement("span");b.className="fmi";ci.className="fmc";ci.textContent=it[2];lb.className="fml";lb.textContent=it[0];b.appendChild(ci);b.appendChild(lb);b.onclick=function(){fabOpen=false;hmap=null;openRec=null;step=it[1];render();try{window.scrollTo(0,0)}catch(e){}};fabMenu.appendChild(b);});fabEl.onclick=function(){fabOpen=!fabOpen;updateFab()};document.body.appendChild(fabBk);document.body.appendChild(fabMenu);document.body.appendChild(fabEl);}
+function updateUp(){if(!upEl)return;upEl.style.display=(step===1||step===2||step===4)?"flex":"none";upGl.className=step===2?"dn":"";upEl.style.bottom=step===1?"calc(20px + env(safe-area-inset-bottom,0px))":"calc(78px + env(safe-area-inset-bottom,0px))";}
+var STEPS=["マップ","探索中","リザルト","確認"];function stepper(cur){var w=h("div","stp");STEPS.forEach(function(l,i){var it=h("div","si"+(i+1<cur?" done":i+1===cur?" cur":""));it.appendChild(h("span","sc",i+1<cur?"✓":String(i+1)));it.appendChild(h("span","sl",l));w.appendChild(it);});app.appendChild(w);}
+function progress(){var mons=S.master.monsters.map(function(f){return f.name});var hunted={};S.rows.forEach(function(r){(r.mons||[]).forEach(function(m){if(m.n>0)hunted[m.name]=1})});var mDone=mons.filter(function(n){return hunted[n]}).length;var all={};S.master.monsters.forEach(function(f){(S.master.mats[f.name]||[]).forEach(function(x){all[x.name]=1})});var names=Object.keys(all),tot=matTotals();var gDone=names.filter(function(n){return tot[n]>0}).length;if(!mons.length||!names.length)return;var sT=settleTotals(),sDone=SETTLE.filter(function(it){return sT[it.n]>0}).length;var gAll=names.length+SETTLE.length,gGot=gDone+sDone;if(mDone>=mons.length&&gGot>=gAll)return;var c=h("div","card");c.appendChild(h("h2",null,"進捗"));var g=h("div","pg");[["モンスター",mDone,mons.length],["素材",gGot,gAll]].forEach(function(o){var col=h("div","pc");col.appendChild(h("div","pl",o[0]));col.appendChild(h("div","pp",Math.floor(o[1]*100/o[2])+"%"));col.appendChild(h("div","pn",o[1]+"種類 / "+o[2]+"種類"));g.appendChild(col);});c.appendChild(g);app.appendChild(c);}
+function settleHome(){var t=settleTotals(),wrap=h("div","stwrap");wrap.appendChild(h("h2",null,"精算アイテム"));var box=h("div","rec stg");SETTLE.forEach(function(it){var o=setObj(it.n),cnt=t[it.n]||0,c=h("div","sti");c.appendChild(setIcEl(o,it,cnt>0,"sic"));c.appendChild(h("span","stn",it.n));c.appendChild(h("b","stc"+(cnt?"":" z"),String(cnt)));box.appendChild(c);});wrap.appendChild(box);app.appendChild(wrap);}
+function homeTop(){progress();var b=h("button","entry","記録入力");b.onclick=function(){step=6;render();try{window.scrollTo(0,0)}catch(e){}};app.appendChild(b);}
+function stepMap(){stepper(1);var c=h("div","card");c.appendChild(h("h2",null,"① マップを選ぶ"));var g=h("div","g4");MAPS.forEach(function(m){var p=h("div","p m");p.appendChild(h("div",null,m));p.appendChild(h("small",null,"次は"+(count(m)+1)+"回目"));p.onclick=function(){map=m;insts=[];setCnt={};openGroup=null;edit=false;target=null;newName="";newMaps=[m];newMats=[];msg="";step=2;render();try{window.scrollTo(0,0)}catch(e){}};g.appendChild(p);});c.appendChild(g);app.appendChild(c);var bar=h("div","bar nav"),b1=h("button","btn main","戻る");b1.onclick=function(){step=1;edit=false;target=null;render();try{window.scrollTo(0,0)}catch(e){}};bar.appendChild(b1);app.appendChild(bar);}
+function press(el,tapFn,longFn){var t=null;function end(){if(t){clearTimeout(t);t=null}}
+el.addEventListener("pointerdown",function(){end();t=setTimeout(function(){t=null;lpHold=true;longFn()},700)});el.addEventListener("pointerup",end);el.addEventListener("pointercancel",end);el.addEventListener("pointerleave",end);el.addEventListener("click",function(){if(lpHold||Date.now()-lastLong<500)return;tapFn()});}
+["pointerup","pointercancel"].forEach(function(ev){document.addEventListener(ev,function(){if(lpHold){lpHold=false;lastLong=Date.now()}},true)});document.addEventListener("pointerdown",function(){lpHold=false},true);document.addEventListener("click",function(e){var t=e.target,y=0,ch=false;try{y=window.pageYOffset||0}catch(e2){}
+if(openMenu&&!(t&&t.closest&&t.closest(".ddwrap"))){openMenu=null;ch=true}
+if(openGroup!==null&&!(t&&t.closest&&t.closest(".sstrip"))){openGroup=null;ch=true}
+if(fabOpen&&!(t&&t.closest&&(t.closest(".fmenu")||t.closest(".fab")))){fabOpen=false;updateFab()}
+if(ch){render();try{window.scrollTo(0,y)}catch(e2){}}});var blkEls={};function scrollMon(n){try{var el=blkEls[n];if(el&&el.scrollIntoView)el.scrollIntoView({behavior:"smooth",block:"start"})}catch(e){}}
+function instBlocks(c,field,withIcon){blkEls={};var tot=matTotals();insts.forEach(function(i){["drops","loot"].forEach(function(f){Object.keys(i[f]).forEach(function(k){tot[k]=(tot[k]||0)+i[f][k]})})});insts.forEach(function(inst,idx){var b=h("div","blk"),hd=h("div","bh");blkEls[inst.name]=b;hd.appendChild(h("span","bname",inst.name));hd.appendChild(h("span","bcnt","×"+(inst.n||1)));hd.appendChild(h("span","bsp"));var x=h("button","bx","×");x.onclick=function(){if((inst.n||1)>1){inst.n=(inst.n||1)-1;render();return}
+var has=Object.keys(inst.drops).length||Object.keys(inst.loot).length;if(has&&!confirm(inst.name+" の選択を取り消しますか？"))return;insts.splice(idx,1);render();};hd.appendChild(x);b.appendChild(hd);var bm=h("div","bm"),ml=byRar(S.master.mats[inst.name]||[],function(m){return m.name});if(!ml.length)bm.appendChild(h("p","hint","レア素材が登録されていません"));ml.forEach(function(m){var k=m.name,cnt=inst[field][k]||0,shown=cnt>0||(tot[k]||0)>0||edit;var cell=h("div","mcell"+(cnt>0?" on":"")+(edit&&target&&target.kind==="mat"&&target.obj.name===k?" hl":""));var ic=matIcon(k),ie;if(shown&&ic){ie=h("img","mci");ie.src=ic;ie.alt=""}else ie=h("span","mci ph1",shown?k.charAt(0):"？");cell.appendChild(ie);cell.appendChild(h("span","mt r"+rar(k),k));cell.appendChild(h("b","mq",String(cnt)));press(cell,function(){if(edit){target={kind:"mat",obj:m};render();return}
+inst[field][k]=(inst[field][k]||0)+1;render();},function(){if(edit)return;if(inst[field][k]>0){inst[field][k]--;if(inst[field][k]<=0)delete inst[field][k]}
+render();});bm.appendChild(cell);});b.appendChild(bm);c.appendChild(b);});}
+function setIcEl(o,it,shown,cls){var e;if(!shown){e=h("span",cls,"？")}else if(o.icon){e=h("span",cls);var im=h("img");im.src=o.icon;im.alt="";e.appendChild(im)}else e=h("span",cls,it.n.charAt(0));return e;}
+var GROUPS=[["竜のナミダ","竜の大粒ナミダ"],["牙獣のナミダ","牙獣の大粒ナミダ"],["輝く尻子玉","魂揺らめく尻子玉"],["兵隊のフェロモン","女王のフェロモン"],["龍秘宝","いにしえの龍秘宝"]];function groupOf(n){for(var i=0;i<GROUPS.length;i++)if(GROUPS[i].indexOf(n)>=0)return i;return-1}
+function setItem(n){return SETTLE.filter(function(z){return z.n===n})[0]}
+function setBtn(it,big){var o=setObj(it.n),cnt=setCnt[it.n]||0;var b=h("div","sbtn"+(big?" big":"")+(cnt>0?" on":"")+(edit&&target&&target.kind==="set"&&target.obj===o?" hl":""));b.appendChild(setIcEl(o,it,true,"sic0"));if(cnt>0)b.appendChild(h("span","sbd",String(cnt)));press(b,function(){if(edit){target={kind:"set",obj:o};render();return}
+setCnt[it.n]=(setCnt[it.n]||0)+1;render();},function(){if(edit)return;if(setCnt[it.n]>0){setCnt[it.n]--;if(setCnt[it.n]<=0)delete setCnt[it.n]}
+render();});return b;}
+function settleStrip(){var w=h("div","sstrip"),done={},pos=0;var avail=SETTLE.filter(function(it){return it.maps.indexOf(map)>=0});var names=avail.map(function(it){return it.n});avail.forEach(function(it){var g=groupOf(it.n);var members=g<0?[]:GROUPS[g].filter(function(n){return names.indexOf(n)>=0}).map(setItem);if(g<0||members.length<2){w.appendChild(setBtn(it,false));pos++;return}
+if(done[g])return;done[g]=1;var first=members[0];var total=members.reduce(function(a,m){return a+(setCnt[m.n]||0)},0);var wrap=h("div","sgw");var b=h("div","sbtn grp"+(openGroup===g?" open":"")+(total>0?" on":""));b.appendChild(setIcEl(setObj(first.n),first,true,"sic0"));if(total>0)b.appendChild(h("span","sbd",String(total)));b.appendChild(h("span","sgm","▴"));b.onclick=function(){openGroup=openGroup===g?null:g;render()};wrap.appendChild(b);if(openGroup===g){var pop=h("div","spop"+(pos>=3?" r":""));members.forEach(function(m){var cell=h("div","spi");cell.appendChild(setBtn(m,true));cell.appendChild(h("span","spl",m.n));pop.appendChild(cell);});wrap.appendChild(pop);}
+w.appendChild(wrap);pos++;});app.appendChild(w);}
+c.appendChild(editToggle());var tb=toolbar();if(tb)c.appendChild(tb);var bar=h("div","bar nav"),b1=h("button","btn","戻る"),b2=h("button","btn main","次へ(リザルト)");b1.onclick=function(){step=6;openGroup=null;edit=false;target=null;render();try{window.scrollTo(0,0)}catch(e){}};b2.onclick=function(){step=3;openGroup=null;edit=false;target=null;render()};bar.appendChild(b1);bar.appendChild(b2);c.appendChild(bar);app.appendChild(cameraPanel());app.appendChild(c);settleStrip();}
+function stepLoot(){stepper(3);var c=h("div","card");c.appendChild(h("h2",null,"③ 探索結果(リザルト)"));if(!insts.length)c.appendChild(h("p","hint","モンスターが選択されていません。そのまま記録できます。"));instBlocks(c,"loot",true);c.appendChild(editToggle());var tb=toolbar();if(tb)c.appendChild(tb);var bar=h("div","bar nav"),b1=h("button","btn","戻る"),b2=h("button","btn main","この内容で記録");b1.onclick=function(){step=2;edit=false;target=null;render()};b2.onclick=function(){var ms=insts.map(function(i){return{name:i.name,n:i.n||1}});function sum(f){var t={},o=[];insts.forEach(function(i){Object.keys(i[f]).forEach(function(k){if(!(k in t)){t[k]=0;o.push(k)}t[k]+=i[f][k]})});return o.map(function(k){return{name:k,n:t[k]}});}
+function ar(o){return Object.keys(o).filter(function(k){return o[k]>0}).map(function(k){return{name:k,n:o[k]}})}
+var seq=[];insts.forEach(function(i){for(var k=0;k<(i.n||1);k++)seq.push(i.name)});var row={id:Date.now(),map:map,mons:ms,seq:seq,insts:insts.map(function(i){return{name:i.name,n:i.n||1,drops:ar(i.drops),loot:ar(i.loot)}}),drops:sum("drops"),loot:sum("loot"),settle:SETTLE.filter(function(it){return setCnt[it.n]>0}).map(function(it){return{name:it.n,n:setCnt[it.n]}})};S.rows.push(row);lastRec=row;save();step=5;map=null;insts=[];setCnt={};edit=false;target=null;render();try{window.scrollTo(0,0)}catch(e){}};bar.appendChild(b1);bar.appendChild(b2);c.appendChild(bar);app.appendChild(c);}
+function aggMats(r){var m={},ord=[];function add(n,c){if(!(n in m)){m[n]=0;ord.push(n)}m[n]+=c}
+(r.drops||[]).forEach(function(x){add(x.name,x.n)});(r.mons||[]).forEach(function(x){(x.drops||[]).forEach(function(d){add(d.name,d.n)})});(r.loot||[]).forEach(function(x){add(x.name,x.n)});return ord.map(function(n){return{name:n,n:m[n]}});}
+function orderAgg(agg,mons){var ord=[],seen={},by={};agg.forEach(function(x){by[x.name]=x});S.master.monsters.forEach(function(f){(S.master.mats[f.name]||[]).forEach(function(x){if(by[x.name]&&!seen[x.name]){seen[x.name]=1;ord.push(x.name)}})});agg.forEach(function(x){if(!seen[x.name]){seen[x.name]=1;ord.push(x.name)}});return ord.map(function(n){return by[n]});}
+function matIcon(n){var ks=Object.keys(S.master.mats);for(var i=0;i<ks.length;i++){var l=S.master.mats[ks[i]];for(var j=0;j<l.length;j++)if(l[j].name===n&&l[j].icon)return l[j].icon}
+return null;}
+function history(){var c=h("div","card");c.appendChild(h("h2",null,"記録一覧"));MAPS.forEach(function(m){var row=h("div","mrow1");row.appendChild(h("span",null,m));row.appendChild(h("span","mc1",count(m)+"件 ›"));row.onclick=function(){hmap=m;openRec=null;step=4;render();try{window.scrollTo(0,0)}catch(e){}};c.appendChild(row);});var cv=h("button","btn","CSVで保存");cv.style.width="100%";cv.style.marginTop="10px";cv.onclick=csv;c.appendChild(cv);app.appendChild(c);}
+function matTotals(){var t={};S.rows.forEach(function(r){aggMats(r).forEach(function(x){t[x.name]=(t[x.name]||0)+x.n})});return t;}
+function matBadge(name,cnt){var b=h("span","mb r"+rar(name)),ic=matIcon(name);if(cnt<=0)b.appendChild(h("span","qm","？"));else if(ic){var im=h("img");im.src=ic;im.alt="";b.appendChild(im)}
+return b;}
+function keep(fn){return function(){var y=0;try{y=window.pageYOffset||0}catch(e){}fn();render();try{window.scrollTo(0,y)}catch(e){}}}
+function totals(){var wrap=h("div","tabwrap");tabEl=wrap;wrap.appendChild(h("h2",null,"累計記録"));var tabs=h("div","tabs"),t1=h("button","tab"+(tab==="mon"?" on":""),"モンスター累計"),t2=h("button","tab"+(tab==="mat"?" on":""),"素材累計");t1.onclick=keep(function(){tab="mon"});t2.onclick=keep(function(){tab="mat"});tabs.appendChild(t1);tabs.appendChild(t2);wrap.appendChild(tabs);app.appendChild(wrap);if(tab==="mon")totMon();else totMat();}
+function emptyCard(t,parent){var c=h("div","rec");c.appendChild(h("p","hint",t));c.firstChild.style.padding="12px";(parent||app).appendChild(c)}
+function dd(id,opts,cur,onPick,right){var w=h("div","ddwrap"),lb=opts.filter(function(o){return o.v===cur})[0];var b=h("button","dd"+(openMenu===id?" open":""),(lb?lb.l:"")+" ▾");b.onclick=keep(function(){openMenu=openMenu===id?null:id});w.appendChild(b);if(openMenu===id){var m=h("div","ddm"+(right?" r":""));opts.forEach(function(o){var it=h("button","ddi"+(o.v===cur?" on":""),o.l);it.onclick=keep(function(){onPick(o.v);openMenu=null});m.appendChild(it);});w.appendChild(m);}
+return w;}
+function totMon(){var by={};S.rows.forEach(function(r){(r.mons||[]).forEach(function(m){var o=by[m.name]||(by[m.name]={});o[r.map]=(o[r.map]||0)+m.n})});var names=S.master.monsters.map(function(f){return f.name}).filter(function(n){return by[n]});Object.keys(by).forEach(function(n){if(names.indexOf(n)<0)names.push(n)});var mt=matTotals(),stT=settleTotals();function sumOf(n){var o=by[n],t=0;Object.keys(o).forEach(function(k){t+=o[k]});return t}
+var inp=h("input","qin");inp.placeholder="モンスター名で検索";inp.value=qmon;var row=h("div","ddrow");row.appendChild(inp);row.appendChild(dd("sort",[{v:"std",l:"標準順"},{v:"desc",l:"合計 降順"},{v:"asc",l:"合計 昇順"}],sortMode,function(v){sortMode=v},false));row.appendChild(dd("map",["全て"].concat(MAPS).map(function(m){return{v:m,l:m}}),fmap,function(v){fmap=v},true));app.appendChild(row);var listEl=h("div");app.appendChild(listEl);function fill(){listEl.textContent="";var q=qmon.trim();var ns=names.filter(function(n){if(q&&n.indexOf(q)<0)return false;if(fmap!=="全て"){var f=findMon(S.master,n);if(!(f&&f.maps.indexOf(fmap)>=0))return false}
+return true;});if(sortMode!=="std"){ns=ns.map(function(n,i){return{n:n,i:i,t:sumOf(n)}}).sort(function(p,q2){return(sortMode==="asc"?p.t-q2.t:q2.t-p.t)||p.i-q2.i}).map(function(o){return o.n});}
+if(!ns.length){emptyCard(Object.keys(by).length?"条件に合うモンスターの記録はありません":"まだ記録がありません",listEl);return}
+ns.forEach(function(n){var f=findMon(S.master,n),o=by[n],box=h("div","rec"),hd=h("div","rh3");var nr=h("div","nrow");nr.appendChild(h("span","mn",n));var ml=(S.master.mats[n]||[]).map(function(x){return x.name});ml=ml.map(function(x,i){return{x:x,i:i,r:rar(x)}}).sort(function(p,q2){return q2.r-p.r||p.i-q2.i}).map(function(o2){return o2.x});var ex=SETTLE.filter(function(it){return it.mons.indexOf(n)>=0});var two=ml.length+ex.length<=2,mg=h("div","mg3"+(two?" one":""));if(ml.length||ex.length){var tg2=h("button","dtog"+(expMon[n]?" open":""),"ドロップ素材 "+(expMon[n]?"▴":"▾"));tg2.onclick=function(){expMon[n]=!expMon[n];fill()};nr.appendChild(tg2);}
+hd.appendChild(nr);ml.forEach(function(x){var cnt=mt[x]||0,c2=h("span","mm"),ic=matIcon(x);if(cnt>0&&ic){var im0=h("img");im0.src=ic;im0.alt="";c2.appendChild(im0)}else c2.appendChild(h("span","ph0",cnt>0?x.charAt(0):"？"));c2.appendChild(h("span","mt r"+rar(x),x));c2.appendChild(h("b","mn3"+(cnt?"":" z"),String(cnt)));mg.appendChild(c2);});ex.forEach(function(it){var c3=h("span","mm"),o3=setObj(it.n);c3.appendChild(setIcEl(o3,it,(stT[it.n]||0)>0,"ph0"));c3.appendChild(h("span","mt gr",it.n));mg.appendChild(c3);});if(expMon[n])hd.appendChild(mg);box.appendChild(hd);box.appendChild(h("div","hr"));var body=h("div","tot"),left=h("div","tl");if(f&&f.icon){var im=h("img");im.src=f.icon;im.alt="";left.appendChild(im)}else left.appendChild(h("div","ph",n.charAt(0)));var bt=h("button","mbtn","素材累計");bt.onclick=function(){if(mfilter.indexOf(n)<0)mfilter.push(n);tab="mat";render();try{tabEl.scrollIntoView()}catch(e){}};left.appendChild(bt);var tg=h("div","tg"),sum=0;MAPS.forEach(function(mp){var v=o[mp]||0;sum+=v;var cell=h("div","tc");cell.appendChild(h("div","tk",mp));cell.appendChild(h("div","tv",v?String(v):"–"));tg.appendChild(cell);});var sc=h("div","tc sum");sc.appendChild(h("div","tk","合計"));sc.appendChild(h("div","tv",String(sum)));tg.appendChild(sc);body.appendChild(left);body.appendChild(tg);box.appendChild(body);listEl.appendChild(box);});}
+inp.oninput=function(){qmon=inp.value;fill()};fill();}
+function totMat(){var rp=h("div","rp");[9,8,7,6].forEach(function(rv){var b=h("button","rb r"+rv+(rfilter.indexOf(rv)>=0?" on":""),"レア度"+rv);b.onclick=keep(function(){var i=rfilter.indexOf(rv);if(i>=0)rfilter.splice(i,1);else rfilter.push(rv)});rp.appendChild(b);});app.appendChild(rp);if(mfilter.length){var fc=h("div","fchips");mfilter.forEach(function(n){var c=h("button","fchip",n+"×");c.onclick=keep(function(){mfilter=mfilter.filter(function(x){return x!==n})});fc.appendChild(c);});app.appendChild(fc);}
+var tot=matTotals();var order=[],seen={};S.master.monsters.forEach(function(f){(S.master.mats[f.name]||[]).forEach(function(x){if(!seen[x.name]){seen[x.name]=1;order.push(x.name)}})});Object.keys(tot).forEach(function(n){if(!seen[n]){seen[n]=1;order.push(n)}});if(mfilter.length){var ok={};mfilter.forEach(function(mn){(S.master.mats[mn]||[]).forEach(function(x){ok[x.name]=1})});order=order.filter(function(n){return ok[n]});}
+if(rfilter.length)order=order.filter(function(n){return rfilter.indexOf(rar(n))>=0});if(!order.length){emptyCard("該当する素材はありません");return}
+var box=h("div","rec");[9,8,7,6].forEach(function(rv){var it=order.filter(function(n){return rar(n)===rv});if(!it.length)return;box.appendChild(h("div","rth r"+rv,"◯レア度"+rv));it.forEach(function(n){var cnt=tot[n]||0,row=h("div","mrl");row.appendChild(matBadge(n,cnt));row.appendChild(h("span","t",n));row.appendChild(h("span","c"+(cnt?"":" zero"),cnt+"個"));box.appendChild(row);});});app.appendChild(box);}
+var ELDER=["オオナズチ","クシャルダオラ","テオ・テスカトル","赫耀バルファルク","シャガルマガラ","メル・ゼナ","原初メル・ゼナ","イヴェルカーナ"];function matRow(y,rv,colored){var row=h("div","rw"),ic=matIcon(y.name);if(ic){var im=h("img");im.src=ic;im.alt="";row.appendChild(im)}else row.appendChild(h("span","sq",y.name.charAt(0)));row.appendChild(h("span","nmx"+(colored?" r"+rv:""),y.name));row.appendChild(h("b",null,"×"+y.n));return row;}
+function monIdx(n){for(var i=0;i<S.master.monsters.length;i++)if(S.master.monsters[i].name===n)return i;return 9999}
+function monAgg(r){var by={},ord=[];if(r.insts&&r.insts.length){r.insts.forEach(function(i){var e=by[i.name];if(!e){e=by[i.name]={name:i.name,n:0,m:{},ord:[],has:true};ord.push(i.name)}
+e.n+=(i.n||1);(i.drops||[]).concat(i.loot||[]).forEach(function(y){if(!(y.name in e.m)){e.m[y.name]=0;e.ord.push(y.name)}e.m[y.name]+=y.n});});}else{(r.mons||[]).forEach(function(m){if(!by[m.name]){by[m.name]={name:m.name,n:m.n,m:null,ord:[],has:false};ord.push(m.name)}});}
+var idx={};ord.forEach(function(n,i){idx[n]=i});ord.sort(function(a,b){return(monIdx(a)-monIdx(b))||(idx[a]-idx[b])});return ord.map(function(n){return by[n]});}
+function setRow(y){var row=h("div","rw"),ic=setObj(y.name).icon;if(ic){var im=h("img");im.src=ic;im.alt="";row.appendChild(im)}else row.appendChild(h("span","sq",y.name.charAt(0)));row.appendChild(h("span","nmx gr",y.name));row.appendChild(h("b",null,"×"+y.n));return row;}
+function gauge(r){var el=0,nm=0;monAgg(r).forEach(function(m){if(ELDER.indexOf(m.name)>=0)el+=m.n;else nm+=m.n});el=Math.min(el,20);nm=Math.min(nm,20-el);var g=h("div","gauge");for(var i=0;i<20;i++)g.appendChild(h("span","gc"+(i<nm?" b":(i>=20-el?" o":""))));return g;}
+function recDetail(r){var box=h("div","xd"),aggAll=aggMats(r),ms=monAgg(r),sel=selMon[r.id];if(sel&&!ms.some(function(m){return m.name===sel}))sel=null;var top=h("div","xtop");top.appendChild(h("div","xmap"));var hunts=0;ms.forEach(function(m){hunts+=m.n});var mTot=0;aggAll.forEach(function(y){mTot+=y.n});function num3(n){var w=h("span","n3"),t=String(n),len=Math.max(3,t.length);for(var i=0;i<len;i++){var k=i-(len-t.length);w.appendChild(h("span","dg",k>=0?t.charAt(k):"\u00a0"))}
+return w;}
+function statBox(label,cnt,unit,kinds){var bx=h("div","xbx"),bi=h("div","xbi");bi.appendChild(h("span","xl",label));var c=h("span","xc");c.appendChild(num3(cnt));c.appendChild(h("span","xu2",unit));bi.appendChild(c);bi.appendChild(h("span","xsl","/"));var k2=h("span","xc");k2.appendChild(num3(kinds));k2.appendChild(h("span","xu2","種"));bi.appendChild(k2);bx.appendChild(bi);return bx;}
+top.appendChild(statBox("狩猟",hunts,"体",ms.length));var sTot=0;(r.settle||[]).forEach(function(y){sTot+=y.n});top.appendChild(statBox("素材",mTot+sTot,"個",aggAll.length+(r.settle||[]).length));box.appendChild(top);if(ms.length){var g10=h("div","m10");ms.forEach(function(m){var f=findMon(S.master,m.name),cell=h("div","mi"+(ELDER.indexOf(m.name)>=0?" el":"")+(sel===m.name?" sel":""));if(f&&f.icon){var im=h("img");im.src=f.icon;im.alt="";cell.appendChild(im)}else cell.appendChild(h("div","ph",m.name.charAt(0)));if(m.n>1)cell.appendChild(h("span","bd","×"+m.n));cell.onclick=keep(function(){selMon[r.id]=selMon[r.id]===m.name?null:m.name});g10.appendChild(cell);});box.appendChild(g10);}
+box.appendChild(h("div","hr"));var area=h("div","rs");if(sel){var e=ms.filter(function(m){return m.name===sel})[0];var items=[],total=0,reg=(S.master.mats[e.name]||[]).map(function(z){return z.name});if(e.has){reg.forEach(function(n){if(n in e.m)items.push({name:n,n:e.m[n]})});e.ord.forEach(function(n){if(reg.indexOf(n)<0)items.push({name:n,n:e.m[n]})});}else{reg.forEach(function(n){var y=aggAll.filter(function(z){return z.name===n})[0];if(y)items.push({name:n,n:y.n})});}
+items.forEach(function(y){total+=y.n});var hm=h("div","pmh4");hm.appendChild(h("span","pn1",e.name));hm.appendChild(h("span","pn2","狩猟 "+e.n+"体"));hm.appendChild(h("span","pn3","素材 "+total+"個"));area.appendChild(hm);if(!e.has)area.appendChild(h("div","hint","※更新前の記録のため、モンスターごとの内訳は残っていません。このモンスターの素材を、記録全体の個数で表示しています"));if(!items.length)area.appendChild(h("div","hint","入手した素材はありません"));var order=[];[9,8,7,6].forEach(function(rv){items.forEach(function(y){if(rar(y.name)===rv)order.push(y)})});var rg=h("div","rg");order.forEach(function(y){rg.appendChild(matRow(y,rar(y.name),true))});area.appendChild(rg);}else{var agg=orderAgg(aggAll,r.mons||[]),any=false;[9,8,7,6].forEach(function(rv){var it=agg.filter(function(y){return rar(y.name)===rv});if(!it.length)return;any=true;var xg=h("div","xgs"),rg=h("div","rg");it.forEach(function(y){rg.appendChild(matRow(y,rv,true))});xg.appendChild(rg);area.appendChild(xg);});if(r.settle&&r.settle.length){any=true;var sg=h("div","xgs"),rg2=h("div","rg");r.settle.forEach(function(y){rg2.appendChild(setRow(y))});sg.appendChild(rg2);area.appendChild(sg);}
+if(!any)area.appendChild(h("div","hint","素材はありません"));}
+box.appendChild(area);return box;}
+function recView(r,label,after){var box=h("div","rec"),hd=h("div","rh");hd.appendChild(h("span",null,label));var x=h("button","link","削除");x.onclick=function(){if(confirm(label+" を削除しますか？")){S.rows=S.rows.filter(function(q){return q.id!==r.id});delete selMon[r.id];save();after()}};hd.appendChild(x);box.appendChild(hd);box.appendChild(h("div","hr"));box.appendChild(recDetail(r));return box;}
+function stepHist(){var c=h("div","card");c.appendChild(h("h2",null,hmap+" の探索結果"));var rows=S.rows.filter(function(r){return r.map===hmap}).map(function(r,i){return{r:r,n:i+1}}).reverse();if(!rows.length)c.appendChild(h("p","hint",hmap+" の記録はまだありません"));rows.forEach(function(o){var r=o.r,open=openRec===r.id;var row=h("div","xrow"+(open?" open":""));row.appendChild(h("span","xt","#"+o.n));row.appendChild(gauge(r));var x=h("button","xdel","×");x.onclick=function(ev){if(ev&&ev.stopPropagation)ev.stopPropagation();if(!confirm("#"+o.n+" を削除しますか？"))return;S.rows=S.rows.filter(function(q){return q.id!==r.id});delete selMon[r.id];if(openRec===r.id)openRec=null;save();render();};row.appendChild(x);row.onclick=keep(function(){if(open){openRec=null}else openRec=r.id});c.appendChild(row);if(open)c.appendChild(recDetail(r));});app.appendChild(c);var bar=h("div","bar nav"),b1=h("button","btn main","戻る");b1.onclick=function(){step=1;hmap=null;openRec=null;render();try{window.scrollTo(0,0)}catch(e){}};bar.appendChild(b1);app.appendChild(bar);}
+function stepDone(){var r=lastRec;if(!r||S.rows.indexOf(r)<0){step=1;lastRec=null;render();return}
+var n=S.rows.filter(function(q){return q.map===r.map}).indexOf(r)+1;stepper(4);var c=h("div","card");c.appendChild(h("h2",null,"記録しました"));c.appendChild(h("p","hint","次の内容で保存しました。間違いがないか確認してください。"));app.appendChild(c);app.appendChild(recView(r,r.map+"#"+n,function(){lastRec=null;step=1;render()}));var bar=h("div","bar nav"),b1=h("button","btn main","ホームへ戻る");b1.onclick=function(){lastRec=null;step=1;render();try{window.scrollTo(0,0)}catch(e){}};bar.appendChild(b1);app.appendChild(bar);}
+function csv(){var q=function(s){return'"'+String(s==null?"":s).replace(/"/g,'""')+'"'};var seen={},out=["マップ,何回目,探索中の狩猟,探索中の素材,リザルト報酬,精算アイテム"];S.rows.forEach(function(r){var n=(seen[r.map]=(seen[r.map]||0)+1);out.push([r.map,n,r.mons.map(monStr).join("、"),(r.drops||[]).map(function(m){return m.name+"×"+m.n}).join("、"),r.loot.map(function(m){return(m.mon?m.mon+"の":"")+m.name+"×"+m.n}).join("、"),(r.settle||[]).map(function(m){return m.name+"×"+m.n}).join("、")].map(q).join(","));});var data="\ufeff"+out.join("\n");var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"text/csv"}));a.download="tour-log.csv";document.body.appendChild(a);a.click();a.remove();}
+function render(){if(step!==2)stopCamera();app.textContent="";if(step===1){homeTop();history();settleHome();totals()}else if(step===6)stepMap();else if(step===2)stepMon();else if(step===3)stepLoot();else if(step===5)stepDone();else if(step===4)stepHist();else if(step>=7)app.appendChild(h("h2",null,{7:"マップ",8:"モンスター",9:"進捗"}[step]));else{homeTop();history();settleHome();totals()}
+updateUp();updateFab();}
+document.addEventListener("visibilitychange",function(){if(document.hidden)stopCamera()});var o=lsGet();if(o)S=o;if(!S.master.monsters.length)S.master=buildMaster();applyRenames();ensureSettle();delete S.master.weapons;render();initIcons();})();</script></body>
+</html>                                                                                                                                                      
